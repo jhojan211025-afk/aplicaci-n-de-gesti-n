@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT LOAN HUB - Device Assembly</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <div class="logo">
+                    <div class="logo-icon">⚙️</div>
+                    <div class="logo-text">
+                        <span class="logo-subtitle" data-i18n="logo.subtitle">IT LOAN HUB</span>
+                        <span class="logo-title" data-i18n="logo.title">DEVICE ASSEMBLY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="lang-selector">
+                    <select id="langSelect" class="lang-dropdown">
+                        <option value="es">🇪🇸 ES</option>
+                        <option value="en">🇺🇸 EN</option>
+                        <option value="pt">🇧🇷 PT</option>
+                        <option value="fr">🇫🇷 FR</option>
+                    </select>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <span class="user-role" data-i18n="user.role">Admin</span>
+                        <span class="user-name" data-i18n="user.name">Sarah Chen</span>
+                    </div>
+                </div>
+                <button class="icon-btn notification-btn" id="notificationBtn" onclick="showSection('notifications')">
+                    🔔
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <div class="sidebar-section-title" data-i18n="sidebar.main">PRINCIPAL</div>
+                <button class="sidebar-item active" data-section="dashboard">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-label" data-i18n="sidebar.dashboard">Dashboard</span>
+                </button>
+                <button class="sidebar-item" data-section="loans">
+                    <span class="sidebar-icon">📋</span>
+                    <span class="sidebar-label" data-i18n="sidebar.loans">Préstamos</span>
+                </button>
+                
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section-title" data-i18n="sidebar.management">GESTIÓN</div>
+                
+                <button class="sidebar-item" data-section="employees">
+                    <span class="sidebar-icon">👥</span>
+                    <span class="sidebar-label" data-i18n="sidebar.employees">Empleados</span>
+                </button>
+                <button class="sidebar-item" data-section="devices">
+                    <span class="sidebar-icon">💻</span>
+                    <span class="sidebar-label" data-i18n="sidebar.devices">Dispositivos</span>
+                </button>
+                <button class="sidebar-item" data-section="inventory">
+                    <span class="sidebar-icon">📦</span>
+                    <span class="sidebar-label" data-i18n="sidebar.inventory">Inventario</span>
+                </button>
+                
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section-title" data-i18n="sidebar.tools">HERRAMIENTAS</div>
+                
+                <button class="sidebar-item" data-section="reports">
+                    <span class="sidebar-icon">📈</span>
+                    <span class="sidebar-label" data-i18n="sidebar.reports">Reportes</span>
+                </button>
+                <button class="sidebar-item" data-section="notifications">
+                    <span class="sidebar-icon">🔔</span>
+                    <span class="sidebar-label" data-i18n="sidebar.notifications">Alertas</span>
+                </button>
+                <button class="sidebar-item" data-section="export">
+                    <span class="sidebar-icon">💾</span>
+                    <span class="sidebar-label" data-i18n="sidebar.export">Exportar</span>
+                </button>
+                
+                <div class="sidebar-divider"></div>
+                
+                <button class="sidebar-item" data-section="settings">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span class="sidebar-label" data-i18n="sidebar.settings">Configuración</span>
+                </button>
+                <button class="sidebar-item" data-section="help">
+                    <span class="sidebar-icon">❓</span>
+                    <span class="sidebar-label" data-i18n="sidebar.help">Ayuda</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboardSection">
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <span class="stat-label" data-i18n="stats.active">Préstamos Activos:</span>
+                            <span class="stat-value" id="activeLoans">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🖥️</div>
+                        <div class="stat-info">
+                            <span class="stat-label" data-i18n="stats.total">Total Periféricos:</span>
+                            <span class="stat-value" id="totalPeripherals">135</span>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-info">
+                            <span class="stat-label" data-i18n="stats.pending">Devoluciones Pendientes:</span>
+                            <span class="stat-value" id="pendingReturns">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-label" data-i18n="stats.borrowers">Prestatarios:</span>
+                            <span class="stat-value" id="borrowers">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Active Loans Table -->
+                    <div class="table-section">
+                        <div class="section-header">
+                            <h2 data-i18n="table.title">Préstamos Activos Actuales</h2>
+                        </div>
+                        <div class="table-container">
+                            <table class="loans-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="table.item">DISPOSITIVO</th>
+                                        <th data-i18n="table.borrowed">PRESTADO A</th>
+                                        <th data-i18n="table.date">FECHA PRÉSTAMO</th>
+                                        <th data-i18n="table.return">DEVOLUCIÓN ESPERADA</th>
+                                        <th data-i18n="table.status">ESTADO</th>
+                                        <th data-i18n="table.actions">ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loansTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-footer">
+                            <span id="showingCount">Mostrando 0-0 de 0</span>
+                            <button class="history-btn" onclick="showSection('history')" data-i18n="table.history">Historial</button>
+                        </div>
+                    </div>
+
+                    <!-- Loan Form -->
+                    <div class="form-section">
+                        <h2 class="form-title" data-i18n="form.title">Registrar Nuevo Préstamo</h2>
+                        
+                        <div class="form-group">
+                            <label data-i18n="form.peripheral">Seleccionar Dispositivo</label>
+                            <div class="select-wrapper">
+                                <select id="deviceSelect" class="form-select">
+                                    <option value="">-- Seleccionar Dispositivo --</option>
+                                    <option value="Mouse">🖱️ Mouse</option>
+                                    <option value="Keyboard">⌨️ Keyboard</option>
+                                    <option value="Charger">🔋 Charger</option>
+                                    <option value="Headset">🎧 Headset</option>
+                                    <option value="Monitor">🖥️ Monitor</option>
+                                    <option value="Webcam">📷 Webcam</option>
+                                    <option value="USB Hub">🔌 USB Hub</option>
+                                    <option value="Cable">🔗 Cable</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="form.borrower">Buscar Empleado</label>
+                            <input type="text" id="borrowerInput" class="form-input" placeholder="Escriba el nombre...">
+                            <div class="autocomplete-list" id="borrowerAutocomplete"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="form.returndate">Fecha de Devolución Esperada</label>
+                            <input type="date" id="returnDate" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="form.returntime">Tiempo de Préstamo</label>
+                            <div class="time-input-group">
+                                <input type="number" id="returnTime" class="form-input time-input" min="1" max="999" value="24">
+                                <select id="timeUnit" class="form-select time-unit-select">
+                                    <option value="minutes">Minutos</option>
+                                    <option value="hours" selected>Horas</option>
+                                    <option value="days">Días</option>
+                                    <option value="months">Meses</option>
+                                    <option value="years">Años</option>
+                                </select>
+                            </div>
+                            <div class="time-preview" id="timePreview">= 1 día(s)</div>
+                        </div>
+
+                        <button class="submit-btn" onclick="logLoan()">📋 REGISTRAR PRÉSTAMO</button>
+                    </div>
+                </div>
+
+                <!-- Pending Returns Alert -->
+                <div class="pending-alert" id="pendingAlert" style="display: none;">
+                    <div class="alert-header">
+                        <span class="alert-icon">⚠️</span>
+                        <h3>Dispositivos Pendientes de Devolución</h3>
+                    </div>
+                    <div class="alert-content" id="pendingList">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employees Section -->
+            <div class="content-section" id="employeesSection" style="display: none;">
+                <div class="section-header">
+                    <h2>👥 Gestión de Empleados</h2>
+                </div>
+                <div class="section-content">
+                    <div class="form-section" style="max-width: 500px;">
+                        <h3>Agregar Nuevo Empleado</h3>
+                        <div class="form-group">
+                            <label>Nombre del Empleado</label>
+                            <input type="text" id="newEmployeeName" class="form-input" placeholder="Nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <label>Departamento</label>
+                            <select id="newEmployeeDept" class="form-select">
+                                <option value="">Seleccionar departamento</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="HR">HR</option>
+                                <option value="R&D">R&D</option>
+                                <option value="IT">IT</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Sales">Sales</option>
+                            </select>
+                        </div>
+                        <button class="submit-btn" onclick="addEmployee()">➕ Agregar Empleado</button>
+                    </div>
+                    <div class="table-section" style="margin-top: 20px;">
+                        <div class="section-header">
+                            <h3>Lista de Empleados</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="loans-table">
+                                <thead>
+                                    <tr>
+                                        <th>NOMBRE</th>
+                                        <th>DEPARTAMENTO</th>
+                                        <th>PRÉSTAMOS ACTIVOS</th>
+                                        <th>ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employeesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devices Section -->
+            <div class="content-section" id="devicesSection" style="display: none;">
+                <div class="section-header">
+                    <h2>💻 Gestión de Dispositivos</h2>
+                </div>
+                <div class="section-content">
+                    <div class="form-section" style="max-width: 500px;">
+                        <h3>Agregar Nuevo Dispositivo</h3>
+                        <div class="form-group">
+                            <label>Tipo de Dispositivo</label>
+                            <select id="newDeviceType" class="form-select">
+                                <option value="">Seleccionar tipo</option>
+                                <option value="Mouse">Mouse</option>
+                                <option value="Keyboard">Keyboard</option>
+                                <option value="Charger">Charger</option>
+                                <option value="Headset">Headset</option>
+                                <option value="Monitor">Monitor</option>
+                                <option value="Webcam">Webcam</option>
+                                <option value="USB Hub">USB Hub</option>
+                                <option value="Cable">Cable</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Marca/Modelo</label>
+                            <input type="text" id="newDeviceBrand" class="form-input" placeholder="Ej: Logitech MX">
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Serie</label>
+                            <input type="text" id="newDeviceSerial" class="form-input" placeholder="Número de serie">
+                        </div>
+                        <button class="submit-btn" onclick="addDevice()">➕ Agregar Dispositivo</button>
+                    </div>
+                    <div class="table-section" style="margin-top: 20px;">
+                        <div class="section-header">
+                            <h3>Inventario de Dispositivos</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="loans-table">
+                                <thead>
+                                    <tr>
+                                        <th>TIPO</th>
+                                        <th>MARCA/MODELO</th>
+                                        <th>SERIE</th>
+                                        <th>ESTADO</th>
+                                        <th>ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="devicesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Section -->
+            <div class="content-section" id="inventorySection" style="display: none;">
+                <div class="section-header">
+                    <h2>📦 Inventario General</h2>
+                </div>
+                <div class="section-content">
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">🖱️</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Mouse</span>
+                                <span class="stat-value" id="inventoryMouse">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⌨️</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Keyboard</span>
+                                <span class="stat-value" id="inventoryKeyboard">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎧</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Headset</span>
+                                <span class="stat-value" id="inventoryHeadset">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔋</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Charger</span>
+                                <span class="stat-value" id="inventoryCharger">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-section">
+                        <div class="section-header">
+                            <h3>Disponibilidad en Tiempo Real</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="loans-table">
+                                <thead>
+                                    <tr>
+                                        <th>DISPOSITIVO</th>
+                                        <th>TOTAL</th>
+                                        <th>DISPONIBLES</th>
+                                        <th>EN PRÉSTAMO</th>
+                                        <th>DISPONIBILIDAD</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div class="content-section" id="reportsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>📈 Reportes y Estadísticas</h2>
+                </div>
+                <div class="section-content">
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>📊 Resumen del Mes</h3>
+                            <div class="report-stat">
+                                <span>Total de préstamos este mes:</span>
+                                <strong id="reportMonthlyLoans">0</strong>
+                            </div>
+                            <div class="report-stat">
+                                <span>Devoluciones a tiempo:</span>
+                                <strong id="reportOnTime" style="color: #38a169;">0</strong>
+                            </div>
+                            <div class="report-stat">
+                                <span>Devoluciones tardías:</span>
+                                <strong id="reportLate" style="color: #e53e3e;">0</strong>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>🏆 Top Usuarios</h3>
+                            <div id="topUsersList">
+                                <p style="color: var(--text-secondary);">Sin datos disponibles</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>📱 Dispositivos Más Prestados</h3>
+                            <div id="topDevicesList">
+                                <p style="color: var(--text-secondary);">Sin datos disponibles</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>⏱️ Tiempo Promedio de Préstamo</h3>
+                            <div class="report-stat">
+                                <strong id="reportAvgTime" style="font-size: 32px;">0</strong>
+                                <span>horas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="content-section" id="notificationsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>🔔 Centro de Notificaciones</h2>
+                </div>
+                <div class="section-content">
+                    <div id="notificationsList">
+                        <p style="color: var(--text-secondary); text-align: center; padding: 40px;">
+                            No hay notificaciones nuevas
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="content-section" id="exportSection" style="display: none;">
+                <div class="section-header">
+                    <h2>💾 Exportar Datos</h2>
+                </div>
+                <div class="section-content">
+                    <div class="export-options">
+                        <div class="export-card">
+                            <div class="export-icon">📄</div>
+                            <h3>Exportar como CSV</h3>
+                            <p>Descarga todos los préstamos en formato CSV para Excel</p>
+                            <button class="submit-btn" onclick="exportCSV()">📥 Descargar CSV</button>
+                        </div>
+                        <div class="export-card">
+                            <div class="export-icon">📋</div>
+                            <h3>Exportar como JSON</h3>
+                            <p>Backup completo de todos los datos en formato JSON</p>
+                            <button class="submit-btn" onclick="exportJSON()">📥 Descargar JSON</button>
+                        </div>
+                        <div class="export-card">
+                            <div class="export-icon">🖨️</div>
+                            <h3>Imprimir Reporte</h3>
+                            <p>Genera un reporte imprimible de préstamos activos</p>
+                            <button class="submit-btn" onclick="printReport()">🖨️ Imprimir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="content-section" id="settingsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>⚙️ Configuración</h2>
+                </div>
+                <div class="section-content">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>🔔 Notificaciones</h3>
+                            <div class="setting-item">
+                                <label>Alertas de vencimiento</label>
+                                <input type="checkbox" id="settingAlerts" checked onchange="saveSettings()">
+                            </div>
+                            <div class="setting-item">
+                                <label>Días de anticipación para alerta</label>
+                                <input type="number" id="settingAlertDays" value="1" min="1" max="7" onchange="saveSettings()">
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>📱 Dispositivos Predeterminados</h3>
+                            <div class="setting-item">
+                                <label>Tiempo de préstamo predeterminado (horas)</label>
+                                <input type="number" id="settingDefaultTime" value="24" min="1" max="168" onchange="saveSettings()">
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>💾 Datos</h3>
+                            <button class="submit-btn danger-btn" onclick="clearAllData()">🗑️ Borrar Todos los Datos</button>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">
+                                Esta acción no se puede deshacer
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Section -->
+            <div class="content-section" id="helpSection" style="display: none;">
+                <div class="section-header">
+                    <h2>❓ Ayuda y Soporte</h2>
+                </div>
+                <div class="section-content">
+                    <div class="help-grid">
+                        <div class="help-card">
+                            <div class="help-card-icon">📝</div>
+                            <h3>Registrar un Préstamo</h3>
+                            <ol>
+                                <li>Seleccione el tipo de dispositivo</li>
+                                <li>Escriba el nombre y seleccione de la lista</li>
+                                <li>Establezca la fecha de devolución</li>
+                                <li>Ajuste el tiempo en horas si es necesario</li>
+                                <li>Haga clic en "REGISTRAR PRÉSTAMO"</li>
+                            </ol>
+                        </div>
+                        <div class="help-card">
+                            <div class="help-card-icon">🔄</div>
+                            <h3>Devolver un Dispositivo</h3>
+                            <ol>
+                                <li>Encuentre el dispositivo en la tabla</li>
+                                <li>Haga clic en "Marcar como Devuelto"</li>
+                                <li>El estado cambiará a "Devuelto"</li>
+                            </ol>
+                        </div>
+                        <div class="help-card">
+                            <div class="help-card-icon">👥</div>
+                            <h3>Gestionar Empleados</h3>
+                            <ul>
+                                <li>Agregue nuevos empleados desde la sección Empleados</li>
+                                <li>Elija el departamento al que pertenecen</li>
+                                <li>Los empleados aparecerán en el autocompletado</li>
+                            </ul>
+                        </div>
+                        <div class="help-card">
+                            <div class="help-card-icon">📈</div>
+                            <h3>Ver Reportes</h3>
+                            <ul>
+                                <li>Consulte estadísticas mensuales</li>
+                                <li>Vea los usuarios más activos</li>
+                                <li>Exporte datos para análisis externo</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="help-languages">
+                        <h3>Idiomas Soportados</h3>
+                        <div class="lang-list">
+                            <span class="lang-badge">🇪🇸 Español</span>
+                            <span class="lang-badge">🇺🇸 English</span>
+                            <span class="lang-badge">🇧🇷 Português</span>
+                            <span class="lang-badge">🇫🇷 Français</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Return Date Modal -->
+            <div class="modal" id="editReturnModal">
+                <div class="modal-content modal-small">
+                    <div class="modal-header">
+                        <h2>📅 Editar Fecha de Devolución</h2>
+                        <button class="close-btn" onclick="closeEditReturnModal()">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="edit-return-info">
+                            <div class="device-cell" style="margin-bottom: 15px;">
+                                <div class="device-icon" id="editDeviceIcon">📦</div>
+                                <div>
+                                    <div id="editDeviceName">Dispositivo</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);" id="editBorrowerName">Empleado</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nueva Fecha de Devolución</label>
+                            <input type="date" id="editReturnDate" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Nuevo Tiempo de Préstamo</label>
+                            <div class="time-input-group">
+                                <input type="number" id="editReturnTime" class="form-input time-input" min="1" max="999" value="24">
+                                <select id="editTimeUnit" class="form-select time-unit-select">
+                                    <option value="minutes">Minutos</option>
+                                    <option value="hours" selected>Horas</option>
+                                    <option value="days">Días</option>
+                                    <option value="months">Meses</option>
+                                    <option value="years">Años</option>
+                                </select>
+                            </div>
+                            <div class="time-preview" id="editTimePreview">= 1 día(s)</div>
+                        </div>
+                        <div class="current-return-info">
+                            <strong>Fecha actual:</strong> <span id="currentReturnDate">-</span>
+                        </div>
+                        <button class="submit-btn" onclick="saveEditReturn()">💾 GUARDAR CAMBIOS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Modal -->
+            <div class="modal" id="historyModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>📜 Historial de Préstamos</h2>
+                        <button class="close-btn" onclick="closeHistory()">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>DISPOSITIVO</th>
+                                    <th>PRESTADO A</th>
+                                    <th>FECHA PRÉSTAMO</th>
+                                    <th>FECHA DEVOLUCIÓN</th>
+                                    <th>ESTADO</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    IT LOAN HUB - DEVICE ASSEMBLY                            ║
+║                    GUÍA COMPLETA DE USO                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+                        CÓMO INICIAR LA APLICACIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Abra la carpeta "EJERCICIO SOLUCION DE TRABAJO"
+2. Haga doble clic en el archivo "index.html"
+3. La aplicación se abrirá en su navegador web
+
+═══════════════════════════════════════════════════════════════════════════════
+                    BARRA LATERAL - FUNCIONALIDADES
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  📊 PANEL (Dashboard)                                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Vista principal con estadísticas generales                               │
+│ • Formulario rápido para registrar nuevos préstamos                        │
+│ • Tabla de préstamos activos con filtros                                    │
+│ • Alertas de dispositivos pendientes de devolución                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  📋 PRÉSTAMOS                                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Lista completa de todos los préstamos realizados                          │
+│ • Filtrar por estado: Activos, Devueltos, Vencidos                          │
+│ • Marcar dispositivos como devueltos                                        │
+│ • Ver detalles de cada préstamo                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  👥 EMPLEADOS                                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Agregar nuevos empleados al sistema                                       │
+│ • Asignar departamento a cada empleado                                      │
+│ • Ver cantidad de préstamos activos por empleado                            │
+│ • Eliminar empleados del sistema                                            │
+│ • Los empleados aparecen en el autocompletado al registrar préstamos        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  💻 DISPOSITIVOS                                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Agregar nuevos dispositivos al inventario                                 │
+│ • Registrar marca, modelo y número de serie                                 │
+│ • Ver estado actual de cada dispositivo                                     │
+│ • Eliminar dispositivos del sistema                                         │
+│ • Tipos soportados: Mouse, Keyboard, Charger, Headset, Monitor, Webcam,    │
+│   USB Hub, Cable                                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  📦 INVENTARIO                                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Vista general de todos los dispositivos por categoría                     │
+│ • Cantidad total, disponibles y en préstamo                                 │
+│ • Barra de procentaje de disponibilidad                                     │
+│ • Actualización en tiempo real                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  📈 REPORTES                                                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Resumen mensual de préstamos                                              │
+│ • Devoluciones a tiempo vs tardías                                          │
+│ • Top 5 usuarios más activos                                                │
+│ • Dispositivos más prestados                                                │
+│ • Tiempo promedio de préstamo                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  🔔 ALERTAS (Notificaciones)                                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Centro de notificaciones del sistema                                      │
+│ • Historial de préstamos y devoluciones                                     │
+│ • Alertas de vencimiento                                                    │
+│ • Contador en la campana del header                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  💾 EXPORTAR                                                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Exportar datos como CSV (para Excel)                                      │
+│ • Exportar backup completo como JSON                                        │
+│ • Imprimir reporte de préstamos activos                                     │
+│ • Los archivos se descargan automáticamente                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ⚙️ CONFIGURACIÓN                                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Activar/desactivar alertas de vencimiento                                 │
+│ • Configurar días de anticipación para alertas                              │
+│ • Establecer tiempo de préstamo predeterminado                              │
+│ • Borrar todos los datos (con confirmación)                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ❓ AYUDA                                                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Instrucciones detalladas de uso                                           │
+│ • Guía paso a paso para cada funcionalidad                                  │
+│ • Información sobre idiomas soportados                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+                    CÓMO REGISTRAR UN PRÉSTAMO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Vaya a 📊 PANEL (Dashboard)
+2. En el formulario derecho "Registrar Nuevo Préstamo":
+   a) Seleccione el dispositivo: Elija tipo (Mouse, Keyboard, etc.)
+   b) Busque empleado: escriba nombre y seleccione de la lista
+   c) Fecha de devolución: seleccione fecha esperada
+   d) Tiempo: ajuste horas (máximo 168 = 7 días)
+3. Haga clic en "REGISTRAR PRÉSTAMO"
+4. Aparecerá confirmación y el préstamo en la tabla
+
+═══════════════════════════════════════════════════════════════════════════════
+                    CÓMO MARCAR UNA DEVOLUCIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Encuentre el dispositivo en la tabla de "Préstamos Activos"
+2. Haga clic en el botón azul "Marcar Devuelto"
+3. El estado cambiará a "Devuelto" (gris)
+4. El registro se moverá al historial
+
+═══════════════════════════════════════════════════════════════════════════════
+                    SISTEMA DE ALERTAS
+═══════════════════════════════════════════════════════════════════════════════
+
+🔴 ROJO (Vencido):
+   • El dispositivo NO fue devuelto a tiempo
+   • Muestra el último usuario que lo tenía
+   • Se actualiza automáticamente
+
+🟡 AMARILLO (Por vencer):
+   • El tiempo de préstamo está por agotarse
+   • Muestra horas restantes
+   • Previene devoluciones tardías
+
+El número en la campana 🔔 indica el total de alertas activas.
+
+═══════════════════════════════════════════════════════════════════════════════
+                    GESTIONAR EMPLEADOS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Haga clic en 👥 EMPLEADOS en el sidebar
+2. Complete el formulario:
+   • Nombre completo
+   • Departamento (Marketing, Engineering, HR, etc.)
+3. Haga clic en "AGREGAR EMPLEADO"
+4. El empleado aparecerá en la lista y en el autocompletado
+
+═══════════════════════════════════════════════════════════════════════════════
+                    GESTIONAR DISPOSITIVOS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Haga clic en 💻 DISPOSITIVOS en el sidebar
+2. Complete el formulario:
+   • Tipo de dispositivo
+   • Marca/Modelo
+   • Número de serie
+3. Haga clic en "AGREGAR DISPOSITIVO"
+4. El dispositivo quedará registrado con estado "Disponible"
+
+═══════════════════════════════════════════════════════════════════════════════
+                    EXPORTAR DATOS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Haga clic en 💾 EXPORTAR en el sidebar
+2. Elija una opción:
+   • CSV: Para abrir en Excel o Google Sheets
+   • JSON: Backup completo con todos los datos
+   • Imprimir: Genera vista para impresión
+3. El archivo se descargará automáticamente
+
+═══════════════════════════════════════════════════════════════════════════════
+                    CAMBIAR IDIOMA
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Ubique el selector en la barra superior derecha
+2. Seleccione:
+   • 🇪🇸 ES - Español
+   • 🇺🇸 EN - English
+   • 🇧🇷 PT - Português
+   • 🇫🇷 FR - Français
+3. La interfaz se actualizará inmediatamente
+
+═══════════════════════════════════════════════════════════════════════════════
+                    PERSISTENCIA DE DATOS
+═══════════════════════════════════════════════════════════════════════════════
+
+• TODOS los datos se guardan automáticamente en su navegador
+• Los préstamos, empleados y dispositivos persisten al cerrar la app
+• Para BORRAR TODO: ⚙️ CONFIGURACIÓN → Borrar Todos los Datos
+
+═══════════════════════════════════════════════════════════════════════════════
+                    ARCHIVOS INCLUIDOS
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 EJERCICIO SOLUCION DE TRABAJO/
+├── 📄 index.html      → Estructura principal
+├── 📄 styles.css      → Estilos y diseño responsive
+├── 📄 app.js          → Lógica de la aplicación
+├── 📄 i18n.js         → Sistema multiidioma (4 idiomas)
+├── 📄 INSTRUCCIONES.txt → Esta guía
+└── 🖼️ imagen.jpg      → Imagen de referencia
+
+═══════════════════════════════════════════════════════════════════════════════
+                    SOLUCIÓN DE PROBLEMAS
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: No se guardan los cambios
+SOLUCIÓN: Verifique que su navegador permita localStorage
+
+PROBLEMA: No aparecen empleados en autocompletado
+SOLUCIÓN: Primero agregue empleados en 👥 EMPLEADOS
+
+PROBLEMA: No hay dispositivos disponibles
+SOLUCIÓN: Agregue dispositivos en 💻 DISPOSITIVOS
+
+PROBLEMA: El sidebar no aparece en móvil
+SOLUCIÓN: Haga clic en ☰ en la esquina superior izquierda
+
+PROBLEMA: Los textos no se traducen
+SOLUCIÓN: Recargue la página y seleccione el idioma
+
+═══════════════════════════════════════════════════════════════════════════════
+                        NOTA FINAL
+═══════════════════════════════════════════════════════════════════════════════
+
+Esta aplicación funciona 100% offline (sin internet).
+No requiere servidor ni instalación. Solo abra index.html.
+
+Los datos se almacenan de forma segura en su navegador.
+═══════════════════════════════════════════════════════════════════════════════
